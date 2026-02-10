@@ -24,8 +24,9 @@ mypy src
 
 sanity check das tools
 
-Teste cada ferramenta:
+### Teste cada ferramenta:
 
+```{python}
 FastAPI import
 python -c "import fastapi; print(fastapi.__version__)"
 
@@ -36,6 +37,7 @@ Pytest
 pytest --version
 MyPy
 mypy --version
+```
 Se todos responderem → ambiente OK.
 
 
