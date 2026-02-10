@@ -1,5 +1,6 @@
 import asyncio
 import random
+from typing import Any
 
 import httpx
 from fastapi import Request
@@ -33,7 +34,7 @@ class DiscogsClient:
         self.client = httpx.AsyncClient(
             base_url=settings.discogs_base_url,
             headers={
-                "Authorization": f"Discogs token={settings.discogs_token}",
+                "Authorization": f"Discogs token={settings}",
                 "User-Agent": settings.user_agent,
             },
             timeout=timeout,
@@ -43,7 +44,7 @@ class DiscogsClient:
     async def aclose(self) -> None:
         await self.client.aclose()
 
-    async def _request(self, method: str, url: str, **kwargs) -> dict:
+    async def _request(self, method: str, url: str, **kwargs) -> dict[str, Any]:
         last_exc: Exception | None = None
 
         for attemp in range(MAX_RETRIES + 1):

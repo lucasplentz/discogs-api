@@ -42,6 +42,7 @@ Se todos responderem → ambiente OK.
 
 
 # Executar
+python -m uvicorn app.main:app --reload
 python -m uvicorn app.main:app --reload --app-dir src
 python -m uvicorn app.main:app --reload --log-level debug
 

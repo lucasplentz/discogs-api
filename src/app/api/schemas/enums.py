@@ -17,8 +17,8 @@ class Currency(StrEnum):
 
 class Sort(StrEnum):
     released = "released"
-    title = "title"
-    format = "format"
+    title_ = "title"
+    format_ = "format"
     label = "label"
     catno = "catno"
     country = "country"
